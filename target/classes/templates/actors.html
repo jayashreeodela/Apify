@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Actors</title></head>
+<body>
+<h2>Actors JSON</h2>
+<pre th:text="${actorsJson}"></pre>
+<form method="get" onsubmit="this.action='/schema/'+document.getElementById('actorId').value">
+    <input type="text" id="actorId" placeholder="Actor ID" required>
+    <button type="submit">Get Schema</button>
+</form>
+</body>
+</html>

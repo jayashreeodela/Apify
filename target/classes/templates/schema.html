@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Schema</title></head>
+<body>
+<h2>Actor Schema</h2>
+<pre id="schemaPre" th:text="${schemaJson}" style="display:none"></pre>
+<form th:action="@{'/run/' + ${actorId}}" method="post" id="dynamicForm"></form>
+<script>
+    const schemaText = document.getElementById("schemaPre").innerText;
+    const schema = JSON.parse(schemaText);
+    const form = document.getElementById("dynamicForm");
+    if (schema && schema.input && schema.input.schema && schema.input.schema.properties) {
+        const props = schema.input.schema.properties;
+        for (const key in props) {
+            const label = document.createElement("label");
+            label.textContent = key + ": ";
+            const type = props[key].type;
+            let input = document.createElement("input");
+            if (type === "boolean") {
+                input.type = "checkbox";
+                input.name = key;
+            } else if (type === "number" || type === "integer") {
+                input.type = "number";
+                input.name = key;
+            } else {
+                input.type = "text";
+                input.name = key;
+            }
+            form.appendChild(label);
+            form.appendChild(input);
+            form.appendChild(document.createElement("br"));
+        }
+    }
+    const btn = document.createElement("button");
+    btn.type = "submit";
+    btn.textContent = "Run Actor";
+    form.appendChild(btn);
+</script>
+</body>
+</html>

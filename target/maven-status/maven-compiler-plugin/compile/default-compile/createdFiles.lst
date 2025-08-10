@@ -1,0 +1,3 @@
+com\example\apify\controller\MainController.class
+com\example\apify\service\ApifyService.class
+com\example\apify\ApifyIntegrationApplication.class
